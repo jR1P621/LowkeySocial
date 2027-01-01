@@ -2,6 +2,7 @@ package app.lowkeycodes.lowkey.social
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Bitmap
@@ -46,6 +47,7 @@ class MainActivity : Activity() {
         setOf("https://facebook.com", "https://*.facebook.com", "https://*.messenger.com")
     private var startScript: ScriptHandler? = null
     private var pushesCount = false
+    private lateinit var displayMode: DisplayMode
 
     // Replaces Facebook's splash logo with the app icon. "display" is left alone so Facebook
     // can still remove the splash when the page is ready.
@@ -58,10 +60,11 @@ class MainActivity : Activity() {
             '#logoSplashScreen{position:fixed!important;inset:0!important;background:#fff!important;color:#1c1e21;font-family:sans-serif;text-align:center}' +
             '#logoSplashScreen .FBLogo,#logoSplashScreen .splashScreenAttribution{visibility:hidden!important}' +
             '#logoSplashScreen::before{content:"";position:absolute;top:50%;left:50%;width:96px;height:96px;transform:translate(-50%,-50%);background:url(' + JSON.stringify(APP_ICON) + ') center/contain no-repeat}' +
-            '@media (prefers-color-scheme:dark){#logoSplashScreen{background:#18191a!important;color:#e4e6eb}}';
+            '@media (prefers-color-scheme:dark){#logoSplashScreen{background:SPLASH_DARK!important;color:#e4e6eb}}';
           document.documentElement.appendChild(style);
         })();
     """.replace("APP_ICON", JSONObject.quote(splashIconDataUrl))
+        .replace("SPLASH_DARK", if (displayMode == DisplayMode.AMOLED) "#000" else "#18191a")
 
     private val splashIconDataUrl: String by lazy {
         val icon = packageManager.getApplicationIcon(packageName)
@@ -75,7 +78,8 @@ class MainActivity : Activity() {
     }
 
     private fun pageScript() =
-        "window.__hide = " + FeedPrefs.json(this) + ";" + hideNavScript + splashScript()
+        "window.__hide = " + FeedPrefs.json(this) + ";" + hideNavScript + splashScript() +
+            (if (displayMode == DisplayMode.AMOLED) amoledScript else "")
 
     // Newer WebViews can run scripts before the page draws. Re-registered when settings change.
     private fun registerStartScript() {
@@ -224,8 +228,49 @@ class MainActivity : Activity() {
               }
             });
           }
+          // Marketplace shows two tiles per row, placed with fixed heights and negative margins.
+          // Removing one tile would break that, so a lone ad is only made invisible. A row
+          // that is all ads is removed, along with the wrapper that only holds that row.
+          function filterMarket() {
+            var on = location.pathname.indexOf('/marketplace') === 0 && window.__hide.ads;
+            var rows = [];
+            document.querySelectorAll('[data-tracking-duration-id]').forEach(function (item) {
+              if (on && kind(item) === 'ads') {
+                item.style.setProperty('visibility', 'hidden', 'important');
+                item.setAttribute('data-lk-ad', '');
+                if (rows.indexOf(item.parentElement) === -1) rows.push(item.parentElement);
+              } else if (item.hasAttribute('data-lk-ad')) {
+                item.style.removeProperty('visibility');
+                item.removeAttribute('data-lk-ad');
+              }
+            });
+            var remove = [];
+            rows.forEach(function (row) {
+              if (!Array.prototype.every.call(row.children, function (child) {
+                return child.hasAttribute('data-lk-ad');
+              })) return;
+              remove.push(row);
+              var el = row;
+              while (el.parentElement && el.parentElement.children.length === 1 &&
+                     el.parentElement.getAttribute('data-actual-height') -
+                     el.getAttribute('data-actual-height') <= 16) {
+                el = el.parentElement;
+                remove.push(el);
+              }
+            });
+            document.querySelectorAll('[data-lk-adrow]').forEach(function (el) {
+              if (remove.indexOf(el) !== -1) return;
+              el.style.removeProperty('display');
+              el.removeAttribute('data-lk-adrow');
+            });
+            remove.forEach(function (el) {
+              el.style.setProperty('display', 'none', 'important');
+              el.setAttribute('data-lk-adrow', '');
+            });
+          }
           function hide() {
             filterFeed();
+            filterMarket();
             // "Open app" banner: hide the button plus its two wrappers (shadow and spacing).
             document.querySelectorAll('[role="button"]').forEach(function (button) {
               if (button.textContent.trim() !== 'Open app') return;
@@ -255,12 +300,81 @@ class MainActivity : Activity() {
         })();
     """
 
+    // Turns Facebook's dark gray surfaces black. It goes by computed color because class
+    // names change often. Lighter grays (buttons, inputs), colors and overlays are kept.
+    private val amoledScript = """
+        (function () {
+          if (window !== window.top || window.__amoled) return;
+          window.__amoled = true;
+          // One mark for the element itself and one for each pseudo-element.
+          var MARKS = [['data-lk-black', null], ['data-lk-before', '::before'], ['data-lk-after', '::after']];
+          var style = document.createElement('style');
+          style.textContent =
+            // Facebook's own color variables, for the pages that use them.
+            ':root,.__fb-dark-mode{--card-background:#000!important;--surface-background:#000!important;' +
+            '--web-wash:#000!important;--nav-bar-background:#000!important;--popover-background:#000!important}' +
+            'html,body,[data-lk-black],[data-lk-before]::before,[data-lk-after]::after' +
+            '{background-color:#000!important}';
+          document.documentElement.appendChild(style);
+          function dark(color) {
+            var c = color.match(/[\d.]+/g);
+            if (!c || (c.length > 3 && Number(c[3]) < 0.9)) return false;
+            var max = Math.max(+c[0], +c[1], +c[2]), min = Math.min(+c[0], +c[1], +c[2]);
+            return max > 0 && max <= 44 && max - min <= 12;
+          }
+          function paint(el) {
+            MARKS.forEach(function (m) {
+              if (!el.hasAttribute(m[0]) && dark(getComputedStyle(el, m[1]).backgroundColor)) {
+                el.setAttribute(m[0], '');
+              }
+            });
+          }
+          // The element's classes or style changed, so judge it again.
+          function repaint(el) {
+            MARKS.forEach(function (m) { el.removeAttribute(m[0]); });
+            paint(el);
+          }
+          function tree(node) {
+            if (node.nodeType !== 1) return;
+            paint(node);
+            node.querySelectorAll('*').forEach(paint);
+          }
+          // Facebook can add style rules after the content, without touching the elements,
+          // so look over the whole page again shortly after it changes or scrolls.
+          var pending = false;
+          function later() {
+            if (pending) return;
+            pending = true;
+            setTimeout(function () { pending = false; tree(document.documentElement); }, 500);
+          }
+          new MutationObserver(function (changes) {
+            changes.forEach(function (change) {
+              if (change.type === 'attributes') repaint(change.target);
+              else change.addedNodes.forEach(tree);
+            });
+            later();
+          }).observe(document,
+            {childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style']});
+          document.addEventListener('load', later, true);
+          document.addEventListener('scroll', later, true);
+          tree(document.documentElement);
+          later();
+        })();
+    """
+
     private val internalDomains = listOf("facebook.com", "messenger.com", "fbcdn.net")
 
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        DisplayPrefs.override(this, base)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        displayMode = DisplayPrefs.load(this)
+        DisplayPrefs.applyTheme(this)
         super.onCreate(savedInstanceState)
         web = WebView(this)
-        web.setBackgroundColor(getColor(R.color.page_background))
+        web.setBackgroundColor(DisplayPrefs.color(this, R.color.page_background))
         root = FrameLayout(this).apply {
             fitsSystemWindows = true
         }
@@ -420,6 +534,11 @@ class MainActivity : Activity() {
     // Rebuilt on every resume so changes made in Settings show up.
     override fun onResume() {
         super.onResume()
+        // The display setting changed: rebuild with the new colors and reload the page.
+        if (DisplayPrefs.load(this) != displayMode) {
+            recreate()
+            return
+        }
         registerStartScript()
         injectScript(web)
         linkStrip.removeAllViews()

@@ -3,6 +3,7 @@ package app.lowkeycodes.lowkey.social
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Typeface
@@ -27,7 +28,13 @@ class SettingsActivity : Activity() {
     private lateinit var availableList: LinearLayout
     private lateinit var visibleHeading: TextView
 
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        DisplayPrefs.override(this, base)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        DisplayPrefs.applyTheme(this)
         super.onCreate(savedInstanceState)
         shown = NavPrefs.load(this).toMutableList()
         visibleList = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -58,6 +65,7 @@ class SettingsActivity : Activity() {
                 })
             }
         }
+        addDisplayOptions(card(page, "Display"))
         addDeveloperInfo(card(page, "Developer"))
         addAbout(page)
         val header = LinearLayout(this).apply {
@@ -68,15 +76,56 @@ class SettingsActivity : Activity() {
                 setPadding(dp(8), 0, 0, 0)
             })
         }
-        val scroll = ScrollView(this).apply { addView(page) }
+        val scroll = ScrollView(this).apply {
+            id = R.id.settings_scroll
+            addView(page)
+        }
         setContentView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             fitsSystemWindows = true
-            setBackgroundColor(getColor(R.color.settings_background))
+            setBackgroundColor(DisplayPrefs.color(this@SettingsActivity, R.color.settings_background))
             addView(header)
             addView(scroll, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
         })
         render()
+    }
+
+    // A segmented switch: one icon and name per mode, with the current one filled in.
+    private fun addDisplayOptions(card: LinearLayout) {
+        val current = DisplayPrefs.load(this)
+        val track = LinearLayout(this).apply {
+            setPadding(dp(4), dp(4), dp(4), dp(4))
+            background = GradientDrawable().apply {
+                setColor(DisplayPrefs.color(this@SettingsActivity, R.color.settings_tile))
+                cornerRadius = dp(12).toFloat()
+                outline(this)
+            }
+        }
+        DisplayMode.values().forEach { mode ->
+            val selected = mode == current
+            val color = getColor(if (selected) R.color.settings_card else R.color.settings_text_secondary)
+            track.addView(text(mode.title, 13f).apply {
+                typeface = semiBold
+                gravity = Gravity.CENTER
+                minHeight = dp(64)
+                setTextColor(color)
+                setCompoundDrawablesWithIntrinsicBounds(0, mode.icon, 0, 0)
+                compoundDrawableTintList = ColorStateList.valueOf(color)
+                isSelected = selected
+                contentDescription = mode.title + if (selected) ", selected" else ""
+                if (selected) background = GradientDrawable().apply {
+                    setColor(getColor(R.color.settings_accent))
+                    cornerRadius = dp(10).toFloat()
+                }
+                setOnClickListener {
+                    if (mode != DisplayPrefs.load(context)) {
+                        DisplayPrefs.save(context, mode)
+                        recreate()
+                    }
+                }
+            }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        }
+        card.addView(track)
     }
 
     private fun addAbout(page: LinearLayout) {
@@ -165,11 +214,16 @@ class SettingsActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(12), dp(16), dp(12))
             background = GradientDrawable().apply {
-                setColor(getColor(R.color.settings_card))
+                setColor(DisplayPrefs.color(this@SettingsActivity, R.color.settings_card))
                 cornerRadius = dp(16).toFloat()
+                outline(this)
             }
             page.addView(this)
         }
+    }
+
+    private fun outline(shape: GradientDrawable) {
+        if (DisplayPrefs.load(this) == DisplayMode.AMOLED) shape.setStroke(dp(1), 0xFF2A2A2A.toInt())
     }
 
     private fun switchColors(on: Int, off: Int) = ColorStateList(
@@ -189,7 +243,7 @@ class SettingsActivity : Activity() {
         gravity = Gravity.CENTER_VERTICAL
         minimumHeight = dp(56)
         // Solid, so a dragged row covers the ones it passes.
-        setBackgroundColor(getColor(R.color.settings_card))
+        setBackgroundColor(DisplayPrefs.color(this@SettingsActivity, R.color.settings_card))
         addView(linkIcon(link))
         addView(text(link.title, 17f).apply {
             typeface = semiBold
@@ -243,7 +297,8 @@ class SettingsActivity : Activity() {
         minimumHeight = dp(96)
         background = GradientDrawable().apply {
             cornerRadius = dp(12).toFloat()
-            setColor(getColor(R.color.settings_tile))
+                outline(this)
+            setColor(DisplayPrefs.color(this@SettingsActivity, R.color.settings_tile))
         }
         val ripple = TypedValue()
         theme.resolveAttribute(android.R.attr.selectableItemBackground, ripple, true)
