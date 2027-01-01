@@ -1,6 +1,6 @@
 # Lowkey Social
 
-[![Build](https://github.com/jR1P621/LowkeySocial/actions/workflows/build.yml/badge.svg)](https://github.com/jR1P621/LowkeySocial/actions/workflows/build.yml)
+[![Build](https://github.com/jR1P621/LowkeySocial/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/jR1P621/LowkeySocial/actions/workflows/build.yml)
 [![Latest release](https://img.shields.io/github/v/release/jR1P621/LowkeySocial)](https://github.com/jR1P621/LowkeySocial/releases/latest)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a-Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/lowkeycodes)
