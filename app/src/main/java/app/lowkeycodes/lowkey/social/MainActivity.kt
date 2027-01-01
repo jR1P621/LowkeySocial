@@ -4,11 +4,14 @@ import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.util.Base64
 import android.view.Gravity
 import android.view.View
 import android.webkit.*
@@ -21,6 +24,7 @@ import android.widget.TextView
 import androidx.webkit.ScriptHandler
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
+import java.io.ByteArrayOutputStream
 import org.json.JSONObject
 
 class MainActivity : Activity() {
@@ -43,8 +47,8 @@ class MainActivity : Activity() {
     private var startScript: ScriptHandler? = null
     private var pushesCount = false
 
-    // Replaces Facebook's splash logo. Colors follow the app theme. "display" is left alone
-    // so Facebook can still remove the splash when the page is ready.
+    // Replaces Facebook's splash logo with the app icon. "display" is left alone so Facebook
+    // can still remove the splash when the page is ready.
     private fun splashScript() = """
         (function () {
           if (window !== window.top || document.getElementById('lowkey-splash')) return;
@@ -53,14 +57,22 @@ class MainActivity : Activity() {
           style.textContent =
             '#logoSplashScreen{position:fixed!important;inset:0!important;background:#fff!important;color:#1c1e21;font-family:sans-serif;text-align:center}' +
             '#logoSplashScreen .FBLogo,#logoSplashScreen .splashScreenAttribution{visibility:hidden!important}' +
-            '#logoSplashScreen::before,#logoSplashScreen::after{position:absolute;left:24px;right:24px}' +
-            '#logoSplashScreen::before{content:' + JSON.stringify(NAME) + ';top:42%;font-size:32px;font-weight:700}' +
-            '#logoSplashScreen::after{content:' + JSON.stringify(TAGLINE) + ';top:50%;font-size:16px;opacity:.7}' +
+            '#logoSplashScreen::before{content:"";position:absolute;top:50%;left:50%;width:96px;height:96px;transform:translate(-50%,-50%);background:url(' + JSON.stringify(APP_ICON) + ') center/contain no-repeat}' +
             '@media (prefers-color-scheme:dark){#logoSplashScreen{background:#18191a!important;color:#e4e6eb}}';
           document.documentElement.appendChild(style);
         })();
-    """.replace("NAME", JSONObject.quote(getString(R.string.app_name)))
-        .replace("TAGLINE", JSONObject.quote(getString(R.string.tagline)))
+    """.replace("APP_ICON", JSONObject.quote(splashIconDataUrl))
+
+    private val splashIconDataUrl: String by lazy {
+        val icon = packageManager.getApplicationIcon(packageName)
+        val bitmap = Bitmap.createBitmap(192, 192, Bitmap.Config.ARGB_8888)
+        icon.setBounds(0, 0, bitmap.width, bitmap.height)
+        icon.draw(Canvas(bitmap))
+        val output = ByteArrayOutputStream()
+        check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, output))
+        bitmap.recycle()
+        "data:image/png;base64," + Base64.encodeToString(output.toByteArray(), Base64.NO_WRAP)
+    }
 
     private fun pageScript() =
         "window.__hide = " + FeedPrefs.json(this) + ";" + hideNavScript + splashScript()
