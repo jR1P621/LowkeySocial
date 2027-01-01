@@ -228,8 +228,49 @@ class MainActivity : Activity() {
               }
             });
           }
+          // Marketplace shows two tiles per row, placed with fixed heights and negative margins.
+          // Removing one tile would break that, so a lone ad is only made invisible. A row
+          // that is all ads is removed, along with the wrapper that only holds that row.
+          function filterMarket() {
+            var on = location.pathname.indexOf('/marketplace') === 0 && window.__hide.ads;
+            var rows = [];
+            document.querySelectorAll('[data-tracking-duration-id]').forEach(function (item) {
+              if (on && kind(item) === 'ads') {
+                item.style.setProperty('visibility', 'hidden', 'important');
+                item.setAttribute('data-lk-ad', '');
+                if (rows.indexOf(item.parentElement) === -1) rows.push(item.parentElement);
+              } else if (item.hasAttribute('data-lk-ad')) {
+                item.style.removeProperty('visibility');
+                item.removeAttribute('data-lk-ad');
+              }
+            });
+            var remove = [];
+            rows.forEach(function (row) {
+              if (!Array.prototype.every.call(row.children, function (child) {
+                return child.hasAttribute('data-lk-ad');
+              })) return;
+              remove.push(row);
+              var el = row;
+              while (el.parentElement && el.parentElement.children.length === 1 &&
+                     el.parentElement.getAttribute('data-actual-height') -
+                     el.getAttribute('data-actual-height') <= 16) {
+                el = el.parentElement;
+                remove.push(el);
+              }
+            });
+            document.querySelectorAll('[data-lk-adrow]').forEach(function (el) {
+              if (remove.indexOf(el) !== -1) return;
+              el.style.removeProperty('display');
+              el.removeAttribute('data-lk-adrow');
+            });
+            remove.forEach(function (el) {
+              el.style.setProperty('display', 'none', 'important');
+              el.setAttribute('data-lk-adrow', '');
+            });
+          }
           function hide() {
             filterFeed();
+            filterMarket();
             // "Open app" banner: hide the button plus its two wrappers (shadow and spacing).
             document.querySelectorAll('[role="button"]').forEach(function (button) {
               if (button.textContent.trim() !== 'Open app') return;
