@@ -4,6 +4,8 @@ import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -15,6 +17,11 @@ import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
 import android.widget.ImageButton
 import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.webkit.ScriptHandler
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
+import org.json.JSONObject
 
 class MainActivity : Activity() {
     private lateinit var web: WebView
@@ -28,6 +35,143 @@ class MainActivity : Activity() {
     private lateinit var linkStrip: LinearLayout
     private lateinit var homeButton: ImageButton
     private val linkButtons = mutableListOf<Pair<NavLink, ImageButton>>()
+    private var badge: TextView? = null
+    private var unread = ""
+
+    private val facebookOrigins =
+        setOf("https://facebook.com", "https://*.facebook.com", "https://*.messenger.com")
+    private var startScript: ScriptHandler? = null
+    private var pushesCount = false
+
+    // Replaces Facebook's splash logo. Colors follow the app theme. "display" is left alone
+    // so Facebook can still remove the splash when the page is ready.
+    private fun splashScript() = """
+        (function () {
+          if (window !== window.top || document.getElementById('lowkey-splash')) return;
+          var style = document.createElement('style');
+          style.id = 'lowkey-splash';
+          style.textContent =
+            '#logoSplashScreen{position:fixed!important;inset:0!important;background:#fff!important;color:#1c1e21;font-family:sans-serif;text-align:center}' +
+            '#logoSplashScreen .FBLogo,#logoSplashScreen .splashScreenAttribution{visibility:hidden!important}' +
+            '#logoSplashScreen::before,#logoSplashScreen::after{position:absolute;left:24px;right:24px}' +
+            '#logoSplashScreen::before{content:' + JSON.stringify(NAME) + ';top:42%;font-size:32px;font-weight:700}' +
+            '#logoSplashScreen::after{content:' + JSON.stringify(TAGLINE) + ';top:50%;font-size:16px;opacity:.7}' +
+            '@media (prefers-color-scheme:dark){#logoSplashScreen{background:#18191a!important;color:#e4e6eb}}';
+          document.documentElement.appendChild(style);
+        })();
+    """.replace("NAME", JSONObject.quote(getString(R.string.app_name)))
+        .replace("TAGLINE", JSONObject.quote(getString(R.string.tagline)))
+
+    private fun pageScript() =
+        "window.__hide = " + FeedPrefs.json(this) + ";" + hideNavScript + splashScript()
+
+    // Newer WebViews can run scripts before the page draws. Re-registered when settings change.
+    private fun registerStartScript() {
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) return
+        startScript?.remove()
+        startScript = WebViewCompat.addDocumentStartJavaScript(
+            web, "if (window === window.top) {" + pageScript() + "}", facebookOrigins)
+    }
+
+    // Lets the page tell us when the unread count changes, instead of asking every few seconds.
+    private fun watchUnreadCount() {
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER) ||
+            !WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) return
+        WebViewCompat.addWebMessageListener(web, "lowkeyBridge", facebookOrigins) {
+                _, message, _, isMainFrame, _ ->
+            val count = message.data
+            if (isMainFrame && count != null && count.matches(Regex("\\d{1,9}\\+?"))) {
+                unread = count
+                showBadge()
+            }
+        }
+        val read = countScript.trim().removeSuffix(";")
+        WebViewCompat.addDocumentStartJavaScript(web, """
+            (function () {
+              if (window !== window.top) return;
+              var last = null;
+              function send() {
+                var count = COUNT;
+                if (count !== null && count !== last) {
+                  last = count;
+                  lowkeyBridge.postMessage(count);
+                }
+              }
+              new MutationObserver(send).observe(document,
+                {childList: true, subtree: true, attributes: true, attributeFilter: ['aria-label']});
+              send();
+            })();
+        """.replace("COUNT", read), facebookOrigins)
+        pushesCount = true
+    }
+
+    // Reads the unread count from Facebook's (possibly hidden) Notifications tab, or from a
+    // "(3) Facebook" style page title. Returns null when neither tells us anything.
+    // Best guess at the markup: Facebook can change it at any time.
+    private val countScript = """
+        (function () {
+          // The label looks like "Notifications, 11 new, 5 of 6". Only the "new" number is
+          // the unread count; "5 of 6" is the tab's position.
+          var tab = document.querySelector('[role="tab"][aria-label^="Notifications"]');
+          if (tab) {
+            var found = tab.getAttribute('aria-label').match(/([\d,]+\+?) new/i);
+            return found ? found[1].replace(/,/g, '') : '0';
+          }
+          var title = document.title.match(/^\((\d+\+?)\)/);
+          return title ? title[1] : null;
+        })();
+    """
+
+    private val pollCount = object : Runnable {
+        override fun run() {
+            web.evaluateJavascript(countScript) { result ->
+                // "null" means unknown, so keep showing the last count.
+                if (result != null && result != "null") {
+                    unread = result.trim('"')
+                    showBadge()
+                }
+            }
+            web.postDelayed(this, 3000)
+        }
+    }
+
+    private fun showBadge() {
+        badge?.apply {
+            // Keep the badge small for large counts.
+            text = if ((unread.removeSuffix("+").toIntOrNull() ?: 0) > 99) "99+" else unread
+            visibility = if (unread == "" || unread == "0") View.GONE else View.VISIBLE
+        }
+    }
+
+    // Wraps a button so a small red count can sit on its top corner.
+    private fun withBadge(button: ImageButton): View {
+        val label = TextView(this).apply {
+            textSize = 10f
+            setTextColor(Color.WHITE)
+            gravity = Gravity.CENTER
+            minWidth = dp(16)
+            setPadding(dp(4), 0, dp(4), 0)
+            background = GradientDrawable().apply {
+                setColor(0xFFE41E3F.toInt())
+                cornerRadius = dp(8).toFloat()
+            }
+            // Buttons are raised above plain views on some themes.
+            elevation = dp(4).toFloat()
+        }
+        badge = label
+        showBadge()
+        return FrameLayout(this).apply {
+            addView(button, FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT))
+            addView(label, FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT, dp(16), Gravity.TOP or Gravity.CENTER_HORIZONTAL
+            ).apply {
+                topMargin = dp(6)
+                // Nudge right of center, onto the corner of the icon.
+                leftMargin = dp(22)
+            })
+        }
+    }
 
     // Best-guess selectors: Facebook can change its markup at any time.
     private val hideNavScript = """
@@ -95,7 +239,7 @@ class MainActivity : Activity() {
           }
           window.__apply = hide;
           hide();
-          new MutationObserver(hide).observe(document.documentElement, {childList: true, subtree: true});
+          new MutationObserver(hide).observe(document, {childList: true, subtree: true});
         })();
     """
 
@@ -104,6 +248,7 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         web = WebView(this)
+        web.setBackgroundColor(getColor(R.color.page_background))
         root = FrameLayout(this).apply {
             fitsSystemWindows = true
         }
@@ -136,7 +281,14 @@ class MainActivity : Activity() {
         web.settings.allowFileAccess = false
         CookieManager.getInstance().setAcceptCookie(true)
 
+        watchUnreadCount()
+
         web.webViewClient = object : WebViewClient() {
+            // Fallback for WebViews that can't run scripts at document start.
+            override fun onPageCommitVisible(v: WebView, url: String) {
+                injectScript(v)
+            }
+
             override fun onPageFinished(v: WebView, url: String) {
                 injectScript(v)
             }
@@ -207,6 +359,7 @@ class MainActivity : Activity() {
             }
         }
 
+        registerStartScript()
         if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) {
             web.loadUrl(HOME_URL)
         }
@@ -242,7 +395,7 @@ class MainActivity : Activity() {
     }
 
     private fun injectScript(view: WebView) {
-        view.evaluateJavascript("window.__hide = " + FeedPrefs.json(this) + ";" + hideNavScript, null)
+        view.evaluateJavascript(pageScript(), null)
     }
 
     private fun divider() = View(this).apply {
@@ -255,18 +408,22 @@ class MainActivity : Activity() {
     // Rebuilt on every resume so changes made in Settings show up.
     override fun onResume() {
         super.onResume()
+        registerStartScript()
         injectScript(web)
         linkStrip.removeAllViews()
         linkButtons.clear()
+        badge = null
         NavPrefs.load(this).forEach { link ->
             val button = iconButton(link.icon, link.title) { web.loadUrl(link.url) }
             linkButtons.add(link to button)
             linkStrip.addView(
-                button,
+                if (link.id == "notifications") withBadge(button) else button,
                 LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             )
         }
         highlight(web.url)
+        web.removeCallbacks(pollCount)
+        if (!pushesCount) web.post(pollCount)
     }
 
     // Filled, blue icon for the current page, as Facebook does.
@@ -295,6 +452,7 @@ class MainActivity : Activity() {
 
     override fun onPause() {
         super.onPause()
+        web.removeCallbacks(pollCount)
         CookieManager.getInstance().flush()
     }
 }

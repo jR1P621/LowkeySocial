@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <color name="page_background">#18191A</color>
+    <color name="settings_background">#18191A</color>
+    <color name="settings_card">#242526</color>
+    <color name="settings_tile">#2D3440</color>
+    <color name="settings_text">#F5F7FA</color>
+    <color name="settings_text_secondary">#CDD5E0</color>
+    <color name="settings_accent">#6CB2FF</color>
+    <style name="AppTheme" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+    </style>
+</resources>
