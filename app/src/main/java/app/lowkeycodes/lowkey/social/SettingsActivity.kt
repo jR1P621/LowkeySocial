@@ -4,6 +4,8 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.res.ColorStateList
+import android.graphics.Typeface
 import android.net.Uri
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
@@ -16,6 +18,9 @@ import kotlin.math.roundToInt
 
 class SettingsActivity : Activity() {
     private val COLUMNS = 3
+    private val regular by lazy { font("400Regular") }
+    private val semiBold by lazy { font("600SemiBold") }
+    private val heavy by lazy { font("800ExtraBold") }
     private val GITHUB_URL = "https://github.com/jR1P621/LowkeySocial"
     private lateinit var shown: MutableList<NavLink>
     private lateinit var visibleList: LinearLayout
@@ -27,37 +32,47 @@ class SettingsActivity : Activity() {
         shown = NavPrefs.load(this).toMutableList()
         visibleList = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         availableList = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        visibleHeading = text("", 16f)
+        visibleHeading = label("")
         val page = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(16), dp(16), dp(16))
-            addView(text("Menu Bar", 20f))
+            setPadding(dp(16), dp(8), dp(16), dp(32))
+        }
+        card(page, "Menu Bar").apply {
             addView(visibleHeading)
             addView(visibleList)
-            addView(text("Available links (tap to add)", 16f))
+            addView(label("Available links (tap to add)").apply { setPadding(0, dp(20), 0, dp(8)) })
             addView(availableList)
-            addView(text("Home page", 20f))
+        }
+        card(page, "Home page").apply {
             FeedFilter.values().forEach { filter ->
                 addView(Switch(this@SettingsActivity).apply {
                     text = filter.title
-                    textSize = 16f
-                    minHeight = dp(48)
+                    textSize = 17f
+                    typeface = semiBold
+                    setTextColor(getColor(R.color.settings_text))
+                    thumbTintList = switchColors(getColor(R.color.settings_accent), 0xFF9AA3AF.toInt())
+                    trackTintList = switchColors(getColor(R.color.settings_accent), 0xFF9AA3AF.toInt())
+                    minHeight = dp(56)
                     isChecked = FeedPrefs.isOn(context, filter)
                     setOnCheckedChangeListener { _, on -> FeedPrefs.set(context, filter, on) }
                 })
             }
         }
+        addDeveloperInfo(card(page, "Developer"))
         addAbout(page)
-        addDeveloperInfo(page)
         val header = LinearLayout(this).apply {
             gravity = Gravity.CENTER_VERTICAL
             addView(iconButton(R.drawable.ic_back, "Back") { finish() })
-            addView(text("Settings", 20f).apply { setPadding(dp(8), 0, 0, 0) })
+            addView(text("Settings", 24f).apply {
+                typeface = heavy
+                setPadding(dp(8), 0, 0, 0)
+            })
         }
         val scroll = ScrollView(this).apply { addView(page) }
         setContentView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             fitsSystemWindows = true
+            setBackgroundColor(getColor(R.color.settings_background))
             addView(header)
             addView(scroll, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
         })
@@ -70,18 +85,23 @@ class SettingsActivity : Activity() {
                 gravity = Gravity.CENTER_HORIZONTAL
                 topMargin = dp(24)
             })
-        page.addView(text(getString(R.string.app_name), 20f).apply { gravity = Gravity.CENTER })
-        page.addView(text(getString(R.string.tagline), 14f).apply { gravity = Gravity.CENTER })
+        page.addView(text(getString(R.string.app_name), 22f).apply {
+            gravity = Gravity.CENTER
+            typeface = heavy
+        })
+        page.addView(text(getString(R.string.tagline), 15f).apply {
+            gravity = Gravity.CENTER
+            setTextColor(getColor(R.color.settings_accent))
+        })
+        val version = packageManager.getPackageInfo(packageName, 0).versionName
+        page.addView(label("Version $version").apply { gravity = Gravity.CENTER })
     }
 
     private fun addDeveloperInfo(page: LinearLayout) {
-        page.addView(text("Developer", 20f))
         page.addView(linkRow("GitHub", R.drawable.ic_github, GITHUB_URL))
         page.addView(linkRow("Buy Me a Coffee", R.drawable.ic_buymeacoffee, "https://buymeacoffee.com/lowkeycodes"))
         page.addView(linkRow("GPL v3", R.drawable.ic_license, "https://www.gnu.org/licenses/gpl-3.0.html"))
         page.addView(actionRow("Open source licenses", R.drawable.ic_notices) { showLicenses() })
-        val version = packageManager.getPackageInfo(packageName, 0).versionName
-        page.addView(text("Version $version", 14f))
     }
 
     // Shows every notice in assets/licenses.
@@ -105,31 +125,62 @@ class SettingsActivity : Activity() {
         }
     }
 
-    private fun actionRow(title: String, icon: Int, action: () -> Unit) = text(title, 16f).apply {
+    private fun actionRow(title: String, icon: Int, action: () -> Unit) = text(title, 17f).apply {
+        typeface = semiBold
         gravity = Gravity.CENTER_VERTICAL
-        minHeight = dp(48)
+        minHeight = dp(52)
         val ripple = TypedValue()
         theme.resolveAttribute(android.R.attr.selectableItemBackground, ripple, true)
         setBackgroundResource(ripple.resourceId)
         // The icon takes the same color as the text.
         setCompoundDrawablesRelativeWithIntrinsicBounds(icon, 0, 0, 0)
-        compoundDrawablePadding = dp(12)
-        compoundDrawableTintList = textColors
+        compoundDrawablePadding = dp(16)
+        compoundDrawableTintList = ColorStateList.valueOf(getColor(R.color.settings_accent))
         setOnClickListener { action() }
     }
 
     private fun text(value: String, size: Float) = TextView(this).apply {
         text = value
         textSize = size
-        setPadding(0, dp(8), 0, dp(8))
+        typeface = regular
+        setTextColor(getColor(R.color.settings_text))
+        setPadding(0, dp(6), 0, dp(6))
     }
+
+    private fun font(weight: String) = Typeface.createFromAsset(assets, "fonts/Nunito_$weight.ttf")
+
+    // Secondary text, still dark enough to read comfortably.
+    private fun label(value: String) = text(value, 15f).apply {
+        typeface = semiBold
+        setTextColor(getColor(R.color.settings_text_secondary))
+    }
+
+    private fun card(page: LinearLayout, title: String): LinearLayout {
+        page.addView(text(title, 20f).apply {
+            typeface = heavy
+            setTextColor(getColor(R.color.settings_accent))
+            setPadding(dp(4), dp(20), 0, dp(8))
+        })
+        return LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(12), dp(16), dp(12))
+            background = GradientDrawable().apply {
+                setColor(getColor(R.color.settings_card))
+                cornerRadius = dp(16).toFloat()
+            }
+            page.addView(this)
+        }
+    }
+
+    private fun switchColors(on: Int, off: Int) = ColorStateList(
+        arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
+        intArrayOf(on, off)
+    )
 
     // A plain image: it takes no touches, so taps go to the row or tile around it.
     private fun linkIcon(link: NavLink) = ImageView(this).apply {
-        val color = TypedValue()
-        theme.resolveAttribute(android.R.attr.textColorPrimary, color, true)
         setImageResource(link.icon)
-        imageTintList = getColorStateList(color.resourceId)
+        imageTintList = ColorStateList.valueOf(getColor(R.color.settings_accent))
         scaleType = ImageView.ScaleType.CENTER
         layoutParams = LinearLayout.LayoutParams(dp(48), dp(48))
     }
@@ -137,13 +188,19 @@ class SettingsActivity : Activity() {
     private fun row(link: NavLink) = LinearLayout(this).apply {
         gravity = Gravity.CENTER_VERTICAL
         minimumHeight = dp(56)
+        // Solid, so a dragged row covers the ones it passes.
+        setBackgroundColor(getColor(R.color.settings_card))
         addView(linkIcon(link))
-        addView(text(link.title, 16f), LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        addView(text(link.title, 17f).apply {
+            typeface = semiBold
+            setPadding(dp(8), 0, 0, 0)
+        }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
     }
 
     private fun control(symbol: String, label: String) = TextView(this).apply {
         text = symbol
         textSize = 22f
+        setTextColor(getColor(R.color.settings_text_secondary))
         gravity = Gravity.CENTER
         contentDescription = label
         layoutParams = LinearLayout.LayoutParams(dp(48), dp(56))
@@ -161,7 +218,7 @@ class SettingsActivity : Activity() {
                 shown.remove(link)
                 update()
             }
-            row.addView(handle)
+            row.addView(handle, 0)
             row.addView(remove)
             visibleList.addView(row)
         }
@@ -186,13 +243,16 @@ class SettingsActivity : Activity() {
         minimumHeight = dp(96)
         background = GradientDrawable().apply {
             cornerRadius = dp(12).toFloat()
-            setStroke(dp(1), 0x66888888)
+            setColor(getColor(R.color.settings_tile))
         }
         val ripple = TypedValue()
         theme.resolveAttribute(android.R.attr.selectableItemBackground, ripple, true)
         foreground = getDrawable(ripple.resourceId)
         addView(linkIcon(link))
-        addView(text(link.title, 14f).apply { gravity = Gravity.CENTER })
+        addView(text(link.title, 14f).apply {
+            gravity = Gravity.CENTER
+            typeface = semiBold
+        })
         setOnClickListener {
             if (shown.size < MAX_LINKS) {
                 shown.add(link)
