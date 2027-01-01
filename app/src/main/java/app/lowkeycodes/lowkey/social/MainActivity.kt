@@ -14,7 +14,9 @@ import android.os.Build
 import android.os.Bundle
 import android.util.Base64
 import android.view.Gravity
+import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
 import android.webkit.*
 import android.window.OnBackInvokedDispatcher
 import android.widget.FrameLayout
@@ -27,6 +29,9 @@ import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import java.io.ByteArrayOutputStream
 import org.json.JSONObject
+import kotlin.math.abs
+
+private const val HOME = "home"
 
 class MainActivity : Activity() {
     private lateinit var web: WebView
@@ -42,6 +47,19 @@ class MainActivity : Activity() {
     private val linkButtons = mutableListOf<Pair<NavLink, ImageButton>>()
     private var badge: TextView? = null
     private var unread = ""
+
+    // The section being viewed: "home" or a NavLink id. Facebook is a single page app, so the
+    // address often can't say; this follows what the person did instead.
+    private var area = HOME
+    // The section each history entry belongs to, so going back restores the highlight.
+    private val areaAt = mutableMapOf<Int, String>()
+    private var lastIndex = 0
+    // History entry where the current section starts. Back never goes earlier than this.
+    private var floor = 0
+    private var floorPending = false
+    private var loadStarted = false
+    // True after back refreshed Home, until the person scrolls or goes somewhere else.
+    private var justRefreshed = false
 
     private val facebookOrigins =
         setOf("https://facebook.com", "https://*.facebook.com", "https://*.messenger.com")
@@ -96,7 +114,9 @@ class MainActivity : Activity() {
         WebViewCompat.addWebMessageListener(web, "lowkeyBridge", facebookOrigins) {
                 _, message, _, isMainFrame, _ ->
             val count = message.data
-            if (isMainFrame && count != null && count.matches(Regex("\\d{1,9}\\+?"))) {
+            if (isMainFrame && count != null && count.startsWith("tab:")) {
+                tabChanged(count.removePrefix("tab:"))
+            } else if (isMainFrame && count != null && count.matches(Regex("\\d{1,9}\\+?"))) {
                 unread = count
                 showBadge()
             }
@@ -106,7 +126,16 @@ class MainActivity : Activity() {
             (function () {
               if (window !== window.top) return;
               var last = null;
+              var lastTab = null;
               function send() {
+                // Report only a change of Facebook's selected tab: the first value seen on a
+                // page may just be a default.
+                var selected = document.querySelector('[role="tab"][aria-selected="true"][aria-label]');
+                if (selected) {
+                  var tab = selected.getAttribute('aria-label').split(',')[0];
+                  if (lastTab !== null && tab !== lastTab) lowkeyBridge.postMessage('tab:' + tab);
+                  lastTab = tab;
+                }
                 var count = COUNT;
                 if (count !== null && count !== last) {
                   last = count;
@@ -114,7 +143,7 @@ class MainActivity : Activity() {
                 }
               }
               new MutationObserver(send).observe(document,
-                {childList: true, subtree: true, attributes: true, attributeFilter: ['aria-label']});
+                {childList: true, subtree: true, attributes: true, attributeFilter: ['aria-label', 'aria-selected']});
               send();
             })();
         """.replace("COUNT", read), facebookOrigins)
@@ -448,7 +477,7 @@ class MainActivity : Activity() {
             addView(linkStrip)
         }
         val bar = LinearLayout(this).apply {
-            homeButton = iconButton(R.drawable.ic_home, "Home") { web.loadUrl(HOME_URL) }
+            homeButton = iconButton(R.drawable.ic_home, "Home") { open(HOME, HOME_URL) }
             addView(homeButton)
             addView(divider())
             addView(scroller, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
@@ -473,6 +502,10 @@ class MainActivity : Activity() {
         watchUnreadCount()
 
         web.webViewClient = object : WebViewClient() {
+            override fun onPageStarted(v: WebView, url: String, favicon: Bitmap?) {
+                loadStarted = true
+            }
+
             // Fallback for WebViews that can't run scripts at document start.
             override fun onPageCommitVisible(v: WebView, url: String) {
                 injectScript(v)
@@ -483,7 +516,7 @@ class MainActivity : Activity() {
             }
 
             override fun doUpdateVisitedHistory(v: WebView, url: String, isReload: Boolean) {
-                highlight(url)
+                if (!isReload) track(v.copyBackForwardList().currentIndex, url)
                 injectScript(v)
             }
 
@@ -548,9 +581,32 @@ class MainActivity : Activity() {
             }
         }
 
+        // Scrolling cancels "press back again to exit". Facebook scrolls inside the page,
+        // so watch the finger rather than the web view's scroll position.
+        val slop = ViewConfiguration.get(this).scaledTouchSlop
+        var downX = 0f
+        var downY = 0f
+        web.setOnTouchListener { _, event ->
+            if (event.actionMasked == MotionEvent.ACTION_DOWN) {
+                downX = event.x
+                downY = event.y
+            } else if (event.actionMasked == MotionEvent.ACTION_MOVE &&
+                (abs(event.x - downX) > slop || abs(event.y - downY) > slop)) {
+                justRefreshed = false
+            }
+            false
+        }
+
         registerStartScript()
         if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) {
-            web.loadUrl(HOME_URL)
+            open(HOME, HOME_URL)
+        } else {
+            area = savedInstanceState.getString("area") ?: HOME
+            lastIndex = web.copyBackForwardList().currentIndex
+            floor = savedInstanceState.getInt("floor")
+            savedInstanceState.getStringArray("areaAt")?.forEach {
+                areaAt[it.substringBefore(':').toInt()] = it.substringAfter(':')
+            }
         }
     }
 
@@ -571,16 +627,85 @@ class MainActivity : Activity() {
     // Android 12 and older. Newer versions use the callback registered in onCreate.
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
-        if (!handleBack()) super.onBackPressed()
+        if (!handleBack()) finish()
     }
 
+    // Returns false when the app should close.
     private fun handleBack(): Boolean {
         when {
             fullView != null -> web.webChromeClient?.onHideCustomView()
-            web.canGoBack() -> web.goBack()
-            else -> return false
+            // Every section, Home included, steps back through its own history first.
+            !floorPending && web.canGoBack() &&
+                web.copyBackForwardList().currentIndex > floor -> {
+                justRefreshed = false
+                web.goBack()
+            }
+            area != HOME -> open(HOME, HOME_URL)
+            justRefreshed -> return false
+            else -> {
+                open(HOME, HOME_URL)
+                justRefreshed = true
+            }
         }
         return true
+    }
+
+    // Loads a section from the menu bar.
+    private fun open(section: String, url: String) {
+        area = section
+        justRefreshed = false
+        floorPending = true
+        loadStarted = false
+        areaAt.clear()
+        highlight()
+        web.loadUrl(url)
+    }
+
+    // Called for each history change, including the ones Facebook makes without loading a page.
+    private fun track(index: Int, url: String) {
+        // The first entry added once the new page starts loading is where its section begins.
+        if (floorPending && loadStarted) {
+            floor = index
+            floorPending = false
+        } else if (!floorPending) {
+            if (index < lastIndex) {
+                area = areaAt[index] ?: area
+            } else {
+                // Only a section's own front page counts as switching to it, so opening
+                // a group's post from Home stays on Home.
+                area = sectionFor(url) ?: area
+                if (index > lastIndex) {
+                    areaAt.keys.removeAll { it > index }
+                    justRefreshed = false
+                }
+            }
+        }
+        areaAt[index] = area
+        lastIndex = index
+        highlight()
+    }
+
+    private fun sectionFor(url: String): String? {
+        val path = Uri.parse(url).path.orEmpty().trimEnd('/')
+        if (path == "/home.php") return HOME
+        return ALL_LINKS.firstOrNull { path == Uri.parse(it.url).path.orEmpty().trimEnd('/') }?.id
+    }
+
+    // Facebook switched its own (hidden) tab bar to another section.
+    private fun tabChanged(label: String) {
+        area = when (label) {
+            "Home feed" -> HOME
+            "Friends" -> "friends"
+            "Video", "Watch", "Reels" -> "watch"
+            "Marketplace" -> "marketplace"
+            "Notifications" -> "notifications"
+            "Groups" -> "groups"
+            "Events" -> "events"
+            "Pages" -> "pages"
+            else -> return
+        }
+        areaAt[lastIndex] = area
+        highlight()
     }
 
     private fun injectScript(view: WebView) {
@@ -608,25 +733,23 @@ class MainActivity : Activity() {
         linkButtons.clear()
         badge = null
         NavPrefs.load(this).forEach { link ->
-            val button = iconButton(link.icon, link.title) { web.loadUrl(link.url) }
+            val button = iconButton(link.icon, link.title) { open(link.id, link.url) }
             linkButtons.add(link to button)
             linkStrip.addView(
                 if (link.id == "notifications") withBadge(button) else button,
                 LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             )
         }
-        highlight(web.url)
+        highlight()
         web.removeCallbacks(pollCount)
         if (!pushesCount) web.post(pollCount)
     }
 
     // Filled, blue icon for the current page, as Facebook does.
-    private fun highlight(url: String?) {
-        val path = url?.let { Uri.parse(it).path }.orEmpty().trimEnd('/')
-        mark(homeButton, path == "" || path == "/home.php", R.drawable.ic_home, R.drawable.ic_home_filled)
+    private fun highlight() {
+        mark(homeButton, area == HOME, R.drawable.ic_home, R.drawable.ic_home_filled)
         linkButtons.forEach { (link, button) ->
-            val base = Uri.parse(link.url).path.orEmpty().trimEnd('/')
-            mark(button, path == base || path.startsWith("$base/"), link.icon, link.filledIcon)
+            mark(button, area == link.id, link.icon, link.filledIcon)
         }
     }
 
@@ -642,10 +765,14 @@ class MainActivity : Activity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         web.saveState(outState)
+        outState.putString("area", area)
+        outState.putInt("floor", floor)
+        outState.putStringArray("areaAt", areaAt.map { "${it.key}:${it.value}" }.toTypedArray())
     }
 
     override fun onPause() {
         super.onPause()
+        justRefreshed = false
         web.removeCallbacks(pollCount)
         CookieManager.getInstance().flush()
     }
