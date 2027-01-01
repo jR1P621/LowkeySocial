@@ -44,13 +44,13 @@ class SettingsActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(8), dp(16), dp(32))
         }
-        card(page, "Menu Bar").apply {
+        card(page, "Menu").apply {
             addView(visibleHeading)
             addView(visibleList)
-            addView(label("Available links (tap to add)").apply { setPadding(0, dp(20), 0, dp(8)) })
+            addView(label("Available Links (Tap to Add)").apply { setPadding(0, dp(20), 0, dp(8)) })
             addView(availableList)
         }
-        card(page, "Home page").apply {
+        card(page, "Feed").apply {
             FeedFilter.values().forEach { filter ->
                 addView(Switch(this@SettingsActivity).apply {
                     text = filter.title
@@ -66,7 +66,7 @@ class SettingsActivity : Activity() {
             }
         }
         addDisplayOptions(card(page, "Display"))
-        addDeveloperInfo(card(page, "Developer"))
+        addDeveloperInfo(card(page, "About"))
         addAbout(page)
         val header = LinearLayout(this).apply {
             gravity = Gravity.CENTER_VERTICAL
@@ -150,7 +150,7 @@ class SettingsActivity : Activity() {
         page.addView(linkRow("GitHub", R.drawable.ic_github, GITHUB_URL))
         page.addView(linkRow("Buy Me a Coffee", R.drawable.ic_buymeacoffee, "https://buymeacoffee.com/lowkeycodes"))
         page.addView(linkRow("GPL v3", R.drawable.ic_license, "https://www.gnu.org/licenses/gpl-3.0.html"))
-        page.addView(actionRow("Open source licenses", R.drawable.ic_notices) { showLicenses() })
+        page.addView(actionRow("Open Source Licenses", R.drawable.ic_notices) { showLicenses() })
     }
 
     // Shows every notice in assets/licenses.
@@ -160,7 +160,7 @@ class SettingsActivity : Activity() {
             file.removeSuffix(".txt") + "\n\n" + body
         }
         AlertDialog.Builder(this)
-            .setTitle("Open source licenses")
+            .setTitle("Open Source Licenses")
             .setMessage(notices)
             .setPositiveButton("Close", null)
             .show()
@@ -261,7 +261,7 @@ class SettingsActivity : Activity() {
     }
 
     private fun render() {
-        visibleHeading.text = "Visible links (${shown.size} of $MAX_LINKS)"
+        visibleHeading.text = "Visible Links (${shown.size} of $MAX_LINKS)"
         visibleList.removeAllViews()
         shown.forEach { link ->
             val row = row(link)

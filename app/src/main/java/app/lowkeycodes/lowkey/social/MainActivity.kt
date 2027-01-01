@@ -268,9 +268,72 @@ class MainActivity : Activity() {
               el.setAttribute('data-lk-adrow', '');
             });
           }
+          // Unwanted blocks outside the home feed, each found by its own label. Everything is
+          // worked out again on each pass, so a block that stops matching comes back.
+          function filterExtras() {
+            var gone = [], unseen = [];
+            if (window.__hide.suggested) {
+              document.querySelectorAll('[data-tracking-duration-id] span.f1').forEach(function (label) {
+                if (/^Suggested post from a .*group$/.test(label.textContent.trim())) {
+                  gone.push(label.closest('[data-tracking-duration-id]'));
+                }
+              });
+            }
+            // "Suggested for you" ads under a Marketplace listing.
+            if (window.__hide.ads) {
+              document.querySelectorAll('[aria-label="Ads"]').forEach(function (label) {
+                var card = label.parentElement;
+                if (card.querySelector('[data-tracking-duration-id]')) gone.push(card);
+              });
+            }
+            // Promotions for Facebook's other apps.
+            document.querySelectorAll('[role="button"][aria-label="Get Forum"]').forEach(function (button) {
+              var card = button.parentElement;
+              if (card.querySelector('[aria-label="Dismiss"]')) gone.push(card);
+            });
+            document.querySelectorAll('[role="button"] span.f2').forEach(function (label) {
+              if (label.textContent.trim() !== 'Open in Forum') return;
+              var button = label.closest('[role="button"]');
+              var bar = button.parentElement && button.parentElement.parentElement;
+              gone.push(bar && Number(bar.getAttribute('data-actual-height')) <= 80 ? bar : button);
+            });
+            // This one overlaps the Reels video, so hiding it in place leaves the layout alone.
+            document.querySelectorAll('[role="button"][aria-label="Open app"]').forEach(function (button) {
+              unseen.push(button);
+            });
+            // The Stories tray at the top of the home feed. Start at its "Create story" card and
+            // climb to the outermost wrapper that is only as tall as the tray.
+            var home = location.pathname === '/' || location.pathname === '/home.php';
+            if (home && window.__hide.stories) {
+              var create = document.querySelector('[role="button"][aria-label="Create story"]');
+              var tray = create && create.closest('[data-is-h-scrollable="true"]');
+              if (tray) {
+                while (tray.parentElement && tray.parentElement.getAttribute('data-actual-height') -
+                       tray.getAttribute('data-actual-height') <= 4 &&
+                       tray.parentElement.hasAttribute('data-actual-height')) {
+                  tray = tray.parentElement;
+                }
+                gone.push(tray);
+              }
+            }
+            sync('data-lk-gone', gone, 'display', 'none');
+            sync('data-lk-unseen', unseen, 'visibility', 'hidden');
+          }
+          function sync(mark, elements, property, value) {
+            document.querySelectorAll('[' + mark + ']').forEach(function (el) {
+              if (elements.indexOf(el) !== -1) return;
+              el.style.removeProperty(property);
+              el.removeAttribute(mark);
+            });
+            elements.forEach(function (el) {
+              el.style.setProperty(property, value, 'important');
+              el.setAttribute(mark, '');
+            });
+          }
           function hide() {
             filterFeed();
             filterMarket();
+            filterExtras();
             // "Open app" banner: hide the button plus its two wrappers (shadow and spacing).
             document.querySelectorAll('[role="button"]').forEach(function (button) {
               if (button.textContent.trim() !== 'Open app') return;
