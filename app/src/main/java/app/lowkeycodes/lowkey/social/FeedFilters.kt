@@ -5,9 +5,10 @@ import org.json.JSONObject
 
 /** Content that can be hidden from the home feed. The ids match the script in MainActivity. */
 enum class FeedFilter(val id: String, val title: String) {
-    SUGGESTED("suggested", "Hide suggested posts"),
+    STORIES("stories", "Hide Stories"),
+    SUGGESTED("suggested", "Hide Suggested Posts"),
     REELS("reels", "Hide Reels"),
-    ADS("ads", "Hide ads")
+    ADS("ads", "Hide Ads")
 }
 
 object FeedPrefs {
