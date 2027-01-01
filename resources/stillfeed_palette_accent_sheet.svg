@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 880" width="720" height="880" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="720" height="880" fill="#F7F6F2"/>
+<text x="24" y="36" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#222">StillFeed icon: palette × accent</text>
+<text x="99.0" y="56" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#444">Star</text>
+<text x="273.0" y="56" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#444">Warm glow</text>
+<text x="447.0" y="56" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#444">Coral reflection</text>
+<text x="621.0" y="56" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#444">Horizon light</text>
+<svg x="24" y="70" width="150" height="150" viewBox="0 0 108 108">
+<defs>
+<linearGradient id="sky_MidnightMint_Star" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2F4D"/><stop offset="1" stop-color="#0E1B2E"/></linearGradient>
+<radialGradient id="glow_MidnightMint_Star" cx="54" cy="50" r="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2C36B" stop-opacity="0.45"/><stop offset="1" stop-color="#F2C36B" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="108" height="108" rx="24" fill="url(#sky_MidnightMint_Star)"/>
+<path d="M38 50 A16 16 0 0 1 70 50 Z" fill="#F4F1EA"/>
+<rect x="24" y="50" width="60" height="2.5" rx="1.25" fill="#7FD1B9"/>
+<rect x="39.15" y="53.30" width="29.71" height="2.40" rx="1.20" fill="#7FD1B9" opacity="1.0"/>
+<rect x="40.94" y="57.30" width="26.11" height="2.40" rx="1.20" fill="#7FD1B9" opacity="0.75"/>
+<rect x="44.51" y="61.30" width="18.97" height="2.40" rx="1.20" fill="#7FD1B9" opacity="0.5"/>
+<rect x="48.93" y="63.80" width="10.14" height="2.40" rx="1.20" fill="#7FD1B9" opacity="0.3"/>
+<polygon points="28,24.8 28.96,27.04 31.2,28 28.96,28.96 28,31.2 27.04,28.96 24.8,28 27.04,27.04" fill="#F2C36B"/>
+</svg>
+<svg x="198" y="70" width="150" height="150" viewBox="0 0 108 108">
+<defs>
+<linearGradient id="sky_MidnightMint_Warmglow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2F4D"/><stop offset="1" stop-color="#0E1B2E"/></linearGradient>
+<radialGradient id="glow_MidnightMint_Warmglow" cx="54" cy="50" r="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2C36B" stop-opacity="0.45"/><stop offset="1" stop-color="#F2C36B" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="108" height="108" rx="24" fill="url(#sky_MidnightMint_Warmglow)"/>
+<circle cx="54" cy="50" r="36" fill="url(#glow_MidnightMint_Warmglow)"/>
+<path d="M38 50 A16 16 0 0 1 70 50 Z" fill="#F4F1EA"/>
+<rect x="24" y="50" width="60" height="2.5" rx="1.25" fill="#7FD1B9"/>
+<rect x="39.15" y="53.30" width="29.71" height="2.40" rx="1.20" fill="#7FD1B9" opacity="1.0"/>
+<rect x="40.94" y="57.30" width="26.11" height="2.40" rx="1.20" fill="#7FD1B9" opacity="0.75"/>
+<rect x="44.51" y="61.30" width="18.97" height="2.40" rx="1.20" fill="#7FD1B9" opacity="0.5"/>
+<rect x="48.93" y="63.80" width="10.14" height="2.40" rx="1.20" fill="#7FD1B9" opacity="0.3"/>
+</svg>
+<svg x="372" y="70" width="150" height="150" viewBox="0 0 108 108">
+<defs>
+<linearGradient id="sky_MidnightMint_Coralreflection" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2F4D"/><stop offset="1" stop-color="#0E1B2E"/></linearGradient>
+<radialGradient id="glow_MidnightMint_Coralreflection" cx="54" cy="50" r="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2C36B" stop-opacity="0.45"/><stop offset="1" stop-color="#F2C36B" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="108" height="108" rx="24" fill="url(#sky_MidnightMint_Coralreflection)"/>
+<path d="M38 50 A16 16 0 0 1 70 50 Z" fill="#F4F1EA"/>
+<rect x="24" y="50" width="60" height="2.5" rx="1.25" fill="#7FD1B9"/>
+<rect x="39.15" y="53.30" width="29.71" height="2.40" rx="1.20" fill="#F08A6B" opacity="1.0"/>
+<rect x="40.94" y="57.30" width="26.11" height="2.40" rx="1.20" fill="#7FD1B9" opacity="0.75"/>
+<rect x="44.51" y="61.30" width="18.97" height="2.40" rx="1.20" fill="#7FD1B9" opacity="0.5"/>
+<rect x="48.93" y="63.80" width="10.14" height="2.40" rx="1.20" fill="#7FD1B9" opacity="0.3"/>
+</svg>
+<svg x="546" y="70" width="150" height="150" viewBox="0 0 108 108">
+<defs>
+<linearGradient id="sky_MidnightMint_Horizonlight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2F4D"/><stop offset="1" stop-color="#0E1B2E"/></linearGradient>
+<radialGradient id="glow_MidnightMint_Horizonlight" cx="54" cy="50" r="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2C36B" stop-opacity="0.45"/><stop offset="1" stop-color="#F2C36B" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="108" height="108" rx="24" fill="url(#sky_MidnightMint_Horizonlight)"/>
+<path d="M38 50 A16 16 0 0 1 70 50 Z" fill="#F4F1EA"/>
+<rect x="24" y="50" width="60" height="2.5" rx="1.25" fill="#7FD1B9"/>
+<rect x="39.15" y="53.30" width="29.71" height="2.40" rx="1.20" fill="#7FD1B9" opacity="1.0"/>
+<rect x="40.94" y="57.30" width="26.11" height="2.40" rx="1.20" fill="#7FD1B9" opacity="0.75"/>
+<rect x="44.51" y="61.30" width="18.97" height="2.40" rx="1.20" fill="#7FD1B9" opacity="0.5"/>
+<rect x="48.93" y="63.80" width="10.14" height="2.40" rx="1.20" fill="#7FD1B9" opacity="0.3"/>
+<circle cx="80" cy="51.25" r="2.2" fill="#F2C36B"/>
+</svg>
+<text x="24" y="242" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#444">Midnight Mint</text>
+<svg x="24" y="270" width="150" height="150" viewBox="0 0 108 108">
+<defs>
+<linearGradient id="sky_DuskEmber_Star" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2540"/><stop offset="1" stop-color="#161225"/></linearGradient>
+<radialGradient id="glow_DuskEmber_Star" cx="54" cy="50" r="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F6D27A" stop-opacity="0.45"/><stop offset="1" stop-color="#F6D27A" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="108" height="108" rx="24" fill="url(#sky_DuskEmber_Star)"/>
+<path d="M38 50 A16 16 0 0 1 70 50 Z" fill="#F6E9D7"/>
+<rect x="24" y="50" width="60" height="2.5" rx="1.25" fill="#E8A87C"/>
+<rect x="39.15" y="53.30" width="29.71" height="2.40" rx="1.20" fill="#E8A87C" opacity="1.0"/>
+<rect x="40.94" y="57.30" width="26.11" height="2.40" rx="1.20" fill="#E8A87C" opacity="0.75"/>
+<rect x="44.51" y="61.30" width="18.97" height="2.40" rx="1.20" fill="#E8A87C" opacity="0.5"/>
+<rect x="48.93" y="63.80" width="10.14" height="2.40" rx="1.20" fill="#E8A87C" opacity="0.3"/>
+<polygon points="28,24.8 28.96,27.04 31.2,28 28.96,28.96 28,31.2 27.04,28.96 24.8,28 27.04,27.04" fill="#F6D27A"/>
+</svg>
+<svg x="198" y="270" width="150" height="150" viewBox="0 0 108 108">
+<defs>
+<linearGradient id="sky_DuskEmber_Warmglow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2540"/><stop offset="1" stop-color="#161225"/></linearGradient>
+<radialGradient id="glow_DuskEmber_Warmglow" cx="54" cy="50" r="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F6D27A" stop-opacity="0.45"/><stop offset="1" stop-color="#F6D27A" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="108" height="108" rx="24" fill="url(#sky_DuskEmber_Warmglow)"/>
+<circle cx="54" cy="50" r="36" fill="url(#glow_DuskEmber_Warmglow)"/>
+<path d="M38 50 A16 16 0 0 1 70 50 Z" fill="#F6E9D7"/>
+<rect x="24" y="50" width="60" height="2.5" rx="1.25" fill="#E8A87C"/>
+<rect x="39.15" y="53.30" width="29.71" height="2.40" rx="1.20" fill="#E8A87C" opacity="1.0"/>
+<rect x="40.94" y="57.30" width="26.11" height="2.40" rx="1.20" fill="#E8A87C" opacity="0.75"/>
+<rect x="44.51" y="61.30" width="18.97" height="2.40" rx="1.20" fill="#E8A87C" opacity="0.5"/>
+<rect x="48.93" y="63.80" width="10.14" height="2.40" rx="1.20" fill="#E8A87C" opacity="0.3"/>
+</svg>
+<svg x="372" y="270" width="150" height="150" viewBox="0 0 108 108">
+<defs>
+<linearGradient id="sky_DuskEmber_Coralreflection" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2540"/><stop offset="1" stop-color="#161225"/></linearGradient>
+<radialGradient id="glow_DuskEmber_Coralreflection" cx="54" cy="50" r="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F6D27A" stop-opacity="0.45"/><stop offset="1" stop-color="#F6D27A" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="108" height="108" rx="24" fill="url(#sky_DuskEmber_Coralreflection)"/>
+<path d="M38 50 A16 16 0 0 1 70 50 Z" fill="#F6E9D7"/>
+<rect x="24" y="50" width="60" height="2.5" rx="1.25" fill="#E8A87C"/>
+<rect x="39.15" y="53.30" width="29.71" height="2.40" rx="1.20" fill="#D9604C" opacity="1.0"/>
+<rect x="40.94" y="57.30" width="26.11" height="2.40" rx="1.20" fill="#E8A87C" opacity="0.75"/>
+<rect x="44.51" y="61.30" width="18.97" height="2.40" rx="1.20" fill="#E8A87C" opacity="0.5"/>
+<rect x="48.93" y="63.80" width="10.14" height="2.40" rx="1.20" fill="#E8A87C" opacity="0.3"/>
+</svg>
+<svg x="546" y="270" width="150" height="150" viewBox="0 0 108 108">
+<defs>
+<linearGradient id="sky_DuskEmber_Horizonlight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2540"/><stop offset="1" stop-color="#161225"/></linearGradient>
+<radialGradient id="glow_DuskEmber_Horizonlight" cx="54" cy="50" r="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F6D27A" stop-opacity="0.45"/><stop offset="1" stop-color="#F6D27A" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="108" height="108" rx="24" fill="url(#sky_DuskEmber_Horizonlight)"/>
+<path d="M38 50 A16 16 0 0 1 70 50 Z" fill="#F6E9D7"/>
+<rect x="24" y="50" width="60" height="2.5" rx="1.25" fill="#E8A87C"/>
+<rect x="39.15" y="53.30" width="29.71" height="2.40" rx="1.20" fill="#E8A87C" opacity="1.0"/>
+<rect x="40.94" y="57.30" width="26.11" height="2.40" rx="1.20" fill="#E8A87C" opacity="0.75"/>
+<rect x="44.51" y="61.30" width="18.97" height="2.40" rx="1.20" fill="#E8A87C" opacity="0.5"/>
+<rect x="48.93" y="63.80" width="10.14" height="2.40" rx="1.20" fill="#E8A87C" opacity="0.3"/>
+<circle cx="80" cy="51.25" r="2.2" fill="#F6D27A"/>
+</svg>
+<text x="24" y="442" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#444">Dusk Ember</text>
+<svg x="24" y="470" width="150" height="150" viewBox="0 0 108 108">
+<defs>
+<linearGradient id="sky_SlateandSand_Star" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4650"/><stop offset="1" stop-color="#1F272E"/></linearGradient>
+<radialGradient id="glow_SlateandSand_Star" cx="54" cy="50" r="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E3A857" stop-opacity="0.45"/><stop offset="1" stop-color="#E3A857" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="108" height="108" rx="24" fill="url(#sky_SlateandSand_Star)"/>
+<path d="M38 50 A16 16 0 0 1 70 50 Z" fill="#EFE6D6"/>
+<rect x="24" y="50" width="60" height="2.5" rx="1.25" fill="#A9B8C2"/>
+<rect x="39.15" y="53.30" width="29.71" height="2.40" rx="1.20" fill="#A9B8C2" opacity="1.0"/>
+<rect x="40.94" y="57.30" width="26.11" height="2.40" rx="1.20" fill="#A9B8C2" opacity="0.75"/>
+<rect x="44.51" y="61.30" width="18.97" height="2.40" rx="1.20" fill="#A9B8C2" opacity="0.5"/>
+<rect x="48.93" y="63.80" width="10.14" height="2.40" rx="1.20" fill="#A9B8C2" opacity="0.3"/>
+<polygon points="28,24.8 28.96,27.04 31.2,28 28.96,28.96 28,31.2 27.04,28.96 24.8,28 27.04,27.04" fill="#E3A857"/>
+</svg>
+<svg x="198" y="470" width="150" height="150" viewBox="0 0 108 108">
+<defs>
+<linearGradient id="sky_SlateandSand_Warmglow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4650"/><stop offset="1" stop-color="#1F272E"/></linearGradient>
+<radialGradient id="glow_SlateandSand_Warmglow" cx="54" cy="50" r="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E3A857" stop-opacity="0.45"/><stop offset="1" stop-color="#E3A857" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="108" height="108" rx="24" fill="url(#sky_SlateandSand_Warmglow)"/>
+<circle cx="54" cy="50" r="36" fill="url(#glow_SlateandSand_Warmglow)"/>
+<path d="M38 50 A16 16 0 0 1 70 50 Z" fill="#EFE6D6"/>
+<rect x="24" y="50" width="60" height="2.5" rx="1.25" fill="#A9B8C2"/>
+<rect x="39.15" y="53.30" width="29.71" height="2.40" rx="1.20" fill="#A9B8C2" opacity="1.0"/>
+<rect x="40.94" y="57.30" width="26.11" height="2.40" rx="1.20" fill="#A9B8C2" opacity="0.75"/>
+<rect x="44.51" y="61.30" width="18.97" height="2.40" rx="1.20" fill="#A9B8C2" opacity="0.5"/>
+<rect x="48.93" y="63.80" width="10.14" height="2.40" rx="1.20" fill="#A9B8C2" opacity="0.3"/>
+</svg>
+<svg x="372" y="470" width="150" height="150" viewBox="0 0 108 108">
+<defs>
+<linearGradient id="sky_SlateandSand_Coralreflection" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4650"/><stop offset="1" stop-color="#1F272E"/></linearGradient>
+<radialGradient id="glow_SlateandSand_Coralreflection" cx="54" cy="50" r="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E3A857" stop-opacity="0.45"/><stop offset="1" stop-color="#E3A857" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="108" height="108" rx="24" fill="url(#sky_SlateandSand_Coralreflection)"/>
+<path d="M38 50 A16 16 0 0 1 70 50 Z" fill="#EFE6D6"/>
+<rect x="24" y="50" width="60" height="2.5" rx="1.25" fill="#A9B8C2"/>
+<rect x="39.15" y="53.30" width="29.71" height="2.40" rx="1.20" fill="#D98262" opacity="1.0"/>
+<rect x="40.94" y="57.30" width="26.11" height="2.40" rx="1.20" fill="#A9B8C2" opacity="0.75"/>
+<rect x="44.51" y="61.30" width="18.97" height="2.40" rx="1.20" fill="#A9B8C2" opacity="0.5"/>
+<rect x="48.93" y="63.80" width="10.14" height="2.40" rx="1.20" fill="#A9B8C2" opacity="0.3"/>
+</svg>
+<svg x="546" y="470" width="150" height="150" viewBox="0 0 108 108">
+<defs>
+<linearGradient id="sky_SlateandSand_Horizonlight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4650"/><stop offset="1" stop-color="#1F272E"/></linearGradient>
+<radialGradient id="glow_SlateandSand_Horizonlight" cx="54" cy="50" r="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E3A857" stop-opacity="0.45"/><stop offset="1" stop-color="#E3A857" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="108" height="108" rx="24" fill="url(#sky_SlateandSand_Horizonlight)"/>
+<path d="M38 50 A16 16 0 0 1 70 50 Z" fill="#EFE6D6"/>
+<rect x="24" y="50" width="60" height="2.5" rx="1.25" fill="#A9B8C2"/>
+<rect x="39.15" y="53.30" width="29.71" height="2.40" rx="1.20" fill="#A9B8C2" opacity="1.0"/>
+<rect x="40.94" y="57.30" width="26.11" height="2.40" rx="1.20" fill="#A9B8C2" opacity="0.75"/>
+<rect x="44.51" y="61.30" width="18.97" height="2.40" rx="1.20" fill="#A9B8C2" opacity="0.5"/>
+<rect x="48.93" y="63.80" width="10.14" height="2.40" rx="1.20" fill="#A9B8C2" opacity="0.3"/>
+<circle cx="80" cy="51.25" r="2.2" fill="#E3A857"/>
+</svg>
+<text x="24" y="642" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#444">Slate and Sand</text>
+<svg x="24" y="670" width="150" height="150" viewBox="0 0 108 108">
+<defs>
+<linearGradient id="sky_DeepSeaGlow_Star" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B3B4F"/><stop offset="1" stop-color="#062430"/></linearGradient>
+<radialGradient id="glow_DeepSeaGlow_Star" cx="54" cy="50" r="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD27A" stop-opacity="0.45"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="108" height="108" rx="24" fill="url(#sky_DeepSeaGlow_Star)"/>
+<path d="M38 50 A16 16 0 0 1 70 50 Z" fill="#F2F7F5"/>
+<rect x="24" y="50" width="60" height="2.5" rx="1.25" fill="#5FD3D0"/>
+<rect x="39.15" y="53.30" width="29.71" height="2.40" rx="1.20" fill="#5FD3D0" opacity="1.0"/>
+<rect x="40.94" y="57.30" width="26.11" height="2.40" rx="1.20" fill="#5FD3D0" opacity="0.75"/>
+<rect x="44.51" y="61.30" width="18.97" height="2.40" rx="1.20" fill="#5FD3D0" opacity="0.5"/>
+<rect x="48.93" y="63.80" width="10.14" height="2.40" rx="1.20" fill="#5FD3D0" opacity="0.3"/>
+<polygon points="28,24.8 28.96,27.04 31.2,28 28.96,28.96 28,31.2 27.04,28.96 24.8,28 27.04,27.04" fill="#FFD27A"/>
+</svg>
+<svg x="198" y="670" width="150" height="150" viewBox="0 0 108 108">
+<defs>
+<linearGradient id="sky_DeepSeaGlow_Warmglow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B3B4F"/><stop offset="1" stop-color="#062430"/></linearGradient>
+<radialGradient id="glow_DeepSeaGlow_Warmglow" cx="54" cy="50" r="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD27A" stop-opacity="0.45"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="108" height="108" rx="24" fill="url(#sky_DeepSeaGlow_Warmglow)"/>
+<circle cx="54" cy="50" r="36" fill="url(#glow_DeepSeaGlow_Warmglow)"/>
+<path d="M38 50 A16 16 0 0 1 70 50 Z" fill="#F2F7F5"/>
+<rect x="24" y="50" width="60" height="2.5" rx="1.25" fill="#5FD3D0"/>
+<rect x="39.15" y="53.30" width="29.71" height="2.40" rx="1.20" fill="#5FD3D0" opacity="1.0"/>
+<rect x="40.94" y="57.30" width="26.11" height="2.40" rx="1.20" fill="#5FD3D0" opacity="0.75"/>
+<rect x="44.51" y="61.30" width="18.97" height="2.40" rx="1.20" fill="#5FD3D0" opacity="0.5"/>
+<rect x="48.93" y="63.80" width="10.14" height="2.40" rx="1.20" fill="#5FD3D0" opacity="0.3"/>
+</svg>
+<svg x="372" y="670" width="150" height="150" viewBox="0 0 108 108">
+<defs>
+<linearGradient id="sky_DeepSeaGlow_Coralreflection" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B3B4F"/><stop offset="1" stop-color="#062430"/></linearGradient>
+<radialGradient id="glow_DeepSeaGlow_Coralreflection" cx="54" cy="50" r="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD27A" stop-opacity="0.45"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="108" height="108" rx="24" fill="url(#sky_DeepSeaGlow_Coralreflection)"/>
+<path d="M38 50 A16 16 0 0 1 70 50 Z" fill="#F2F7F5"/>
+<rect x="24" y="50" width="60" height="2.5" rx="1.25" fill="#5FD3D0"/>
+<rect x="39.15" y="53.30" width="29.71" height="2.40" rx="1.20" fill="#FF8A70" opacity="1.0"/>
+<rect x="40.94" y="57.30" width="26.11" height="2.40" rx="1.20" fill="#5FD3D0" opacity="0.75"/>
+<rect x="44.51" y="61.30" width="18.97" height="2.40" rx="1.20" fill="#5FD3D0" opacity="0.5"/>
+<rect x="48.93" y="63.80" width="10.14" height="2.40" rx="1.20" fill="#5FD3D0" opacity="0.3"/>
+</svg>
+<svg x="546" y="670" width="150" height="150" viewBox="0 0 108 108">
+<defs>
+<linearGradient id="sky_DeepSeaGlow_Horizonlight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B3B4F"/><stop offset="1" stop-color="#062430"/></linearGradient>
+<radialGradient id="glow_DeepSeaGlow_Horizonlight" cx="54" cy="50" r="36" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD27A" stop-opacity="0.45"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="108" height="108" rx="24" fill="url(#sky_DeepSeaGlow_Horizonlight)"/>
+<path d="M38 50 A16 16 0 0 1 70 50 Z" fill="#F2F7F5"/>
+<rect x="24" y="50" width="60" height="2.5" rx="1.25" fill="#5FD3D0"/>
+<rect x="39.15" y="53.30" width="29.71" height="2.40" rx="1.20" fill="#5FD3D0" opacity="1.0"/>
+<rect x="40.94" y="57.30" width="26.11" height="2.40" rx="1.20" fill="#5FD3D0" opacity="0.75"/>
+<rect x="44.51" y="61.30" width="18.97" height="2.40" rx="1.20" fill="#5FD3D0" opacity="0.5"/>
+<rect x="48.93" y="63.80" width="10.14" height="2.40" rx="1.20" fill="#5FD3D0" opacity="0.3"/>
+<circle cx="80" cy="51.25" r="2.2" fill="#FFD27A"/>
+</svg>
+<text x="24" y="842" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#444">Deep Sea Glow</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4NzljYjc0OS04N2RlLTRmMWQtYmI1YS1iMDNjOWJhOGMyYTkAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaK30IcGtKwQoOLnxLvt8QNIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4MDdjY2MyNC05MTZlLTQ2ZjQtODA1MC1hYWI1MTAzNWQyZWZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoWNw8prNmS9khdy7qO3ljnwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggxv9AhTi0Bf1lKpc8uuOmCV2mGCJirDZhruwoE3StED2kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaIVyW8oin6cZVv4okoJ3WFcAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIA5/K0wC7g74AROYqDsCGoJL8zvpI6KhrRyY/zl8xEHTZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUzDZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjg3OWNiNzQ5LTg3ZGUtNGYxZC1iYjVhLWIwM2M5YmE4YzJhOS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjYwOWU0MzUyLTRiODktNGU1YS1hZjQyLWEyMTcwNWQ1OGQ0OHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDG/0CFOLQF/WUqlzy646YJXaYYImKsNmGu7CgTdK0QPaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggmZ7GZQYTauYo4lhSdMM6dmImanOM9AwZCigaHryjE4OiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggUHCjQWxeOyEYK7dNVMnfr6f7mrwWmaCsfngU38RlMV50Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQCk2fCYps63EcJYFeJc8TxS0+/jMN2J/g/GDVgw6U+YU6g5zJSBBg7oEY3QKVq6tNftwbsL4zQZB1/xXbLobyXY=</c2pa:manifest></metadata></svg>

@@ -1,0 +1,94 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: "9.9.4"
+          cache-provider: basic
+
+      - name: Prepare release signing
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [[ -z "$ANDROID_KEYSTORE_BASE64" || -z "$ANDROID_KEYSTORE_PASSWORD" || -z "$ANDROID_KEY_ALIAS" || -z "$ANDROID_KEY_PASSWORD" ]]; then
+            echo "::error::Configure ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, and ANDROID_KEY_PASSWORD in GitHub Actions secrets."
+            exit 1
+          fi
+          keystore_path="$RUNNER_TEMP/lowkeysocial-release.jks"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore_path"
+          echo "ANDROID_KEYSTORE_PATH=$keystore_path" >> "$GITHUB_ENV"
+
+      - name: Build release APK
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [[ ! "$RELEASE_TAG" =~ ^v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-(alpha|beta|rc)\.([1-9][0-9]?))?$ ]]; then
+            echo "::error::Release tag must be vMAJOR.MINOR.PATCH with an optional -alpha.N, -beta.N, or -rc.N suffix (N=1-99)."
+            exit 1
+          fi
+
+          major="${BASH_REMATCH[1]}"
+          minor="${BASH_REMATCH[2]}"
+          patch="${BASH_REMATCH[3]}"
+          prerelease_channel="${BASH_REMATCH[5]}"
+          prerelease_number="${BASH_REMATCH[6]}"
+
+          if (( major > 209 || minor > 99 || patch > 99 )); then
+            echo "::error::Version components exceed the supported range (major 0-209; minor and patch 0-99)."
+            exit 1
+          fi
+
+          prerelease_rank=999
+          if [[ -n "$prerelease_channel" ]]; then
+            case "$prerelease_channel" in
+              alpha) prerelease_rank=$prerelease_number ;;
+              beta) prerelease_rank=$((100 + prerelease_number)) ;;
+              rc) prerelease_rank=$((200 + prerelease_number)) ;;
+            esac
+          fi
+
+          version_name="${RELEASE_TAG#v}"
+          version_code=$((major * 10000000 + minor * 100000 + patch * 1000 + prerelease_rank))
+          echo "Building $version_name with Android versionCode $version_code"
+          gradle -PversionName="$version_name" -PversionCode="$version_code" assembleRelease
+
+      - name: Attach APK to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.release.tag_name }}
+          files: app/build/outputs/apk/release/*.apk
+          fail_on_unmatched_files: true
+
+      - name: Remove release keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/lowkeysocial-release.jks"

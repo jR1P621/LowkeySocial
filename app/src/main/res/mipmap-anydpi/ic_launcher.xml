@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fallback for Android 7.x, which has no adaptive icons. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <path android:fillColor="#15263F" android:pathData="M16,0h40a16,16 0 0 1 16,16v40a16,16 0 0 1 -16,16h-40a16,16 0 0 1 -16,-16v-40a16,16 0 0 1 16,-16z" />
+    <group android:translateX="-18" android:translateY="-18">
+        <path android:fillColor="#F4F1EA" android:fillAlpha="1" android:pathData="M37,54A17,17 0 0 1 71,54Z" />
+        <path android:fillColor="#7FD1B9" android:fillAlpha="1" android:pathData="M29.50,54.00h49.00a1.5,1.5 0 0 1 0,3h-49.00a1.5,1.5 0 0 1 0,-3z" />
+        <path android:fillColor="#F08A6B" android:fillAlpha="1" android:pathData="M40.51,58.40h26.97a1.6,1.6 0 0 1 0,3.2h-26.97a1.6,1.6 0 0 1 0,-3.2z" />
+        <path android:fillColor="#7FD1B9" android:fillAlpha="0.72" android:pathData="M43.23,63.40h21.54a1.6,1.6 0 0 1 0,3.2h-21.54a1.6,1.6 0 0 1 0,-3.2z" />
+        <path android:fillColor="#7FD1B9" android:fillAlpha="0.46" android:pathData="M48.60,67.90h10.80a1.6,1.6 0 0 1 0,3.2h-10.80a1.6,1.6 0 0 1 0,-3.2z" />
+    </group>
+</vector>
