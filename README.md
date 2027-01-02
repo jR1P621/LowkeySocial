@@ -10,6 +10,7 @@
 [![Latest release](https://img.shields.io/github/v/release/jR1P621/LowkeySocial)](https://github.com/jR1P621/LowkeySocial/releases/latest)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a-Coffee-FFDD00?logo=buymeacoffee&logoColor=white)](https://www.buymeacoffee.com/lowkeycodes)
+[![Keep Android Open](https://img.shields.io/badge/Keep_Android_Open-keepandroidopen.org-3DDC84?logo=android&logoColor=white)](https://keepandroidopen.org)
 
 Lowkey Social is an unofficial Android app for a calmer Facebook experience. It shows Facebook in its own window, hides the distracting parts of the feed, and keeps the places you actually use one tap away.
 
