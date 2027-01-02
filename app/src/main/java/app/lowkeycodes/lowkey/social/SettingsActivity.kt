@@ -331,7 +331,7 @@ class SettingsActivity : Activity() {
     }
 
     private fun render() {
-        visibleHeading.text = "Visible Links (${shown.size} of $MAX_LINKS)"
+        visibleHeading.text = "Visible Links (${shown.size} of ${maxLinks(this)})"
         visibleList.removeAllViews()
         shown.forEach { link ->
             val row = row(link)
@@ -379,11 +379,11 @@ class SettingsActivity : Activity() {
             typeface = semiBold
         })
         setOnClickListener {
-            if (shown.size < MAX_LINKS) {
+            if (shown.size < maxLinks(this@SettingsActivity)) {
                 shown.add(link)
                 update()
             } else {
-                this@SettingsActivity.showMessage("Remove a link first (limit $MAX_LINKS)")
+                this@SettingsActivity.showMessage("Remove a link first (limit ${maxLinks(this@SettingsActivity)})")
             }
         }
     }
