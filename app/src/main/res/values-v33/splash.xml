@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Splash.Midnight" parent="@style/AppTheme">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+    </style>
+    <style name="Splash.Paper" parent="@style/AppTheme">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_paper</item>
+    </style>
+    <style name="Splash.Hairline" parent="@style/AppTheme">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_hairline</item>
+    </style>
+    <style name="Splash.SageFog" parent="@style/AppTheme">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_sage_fog</item>
+    </style>
+    <style name="Splash.JustADot" parent="@style/AppTheme">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_just_a_dot</item>
+    </style>
+    <style name="Splash.DuskEmber" parent="@style/AppTheme">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_dusk_ember</item>
+    </style>
+    <style name="Splash.Synthwave" parent="@style/AppTheme">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_synthwave</item>
+    </style>
+    <style name="Splash.PopArt" parent="@style/AppTheme">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_pop_art</item>
+    </style>
+    <style name="Splash.Aurora" parent="@style/AppTheme">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_aurora</item>
+    </style>
+    <style name="Splash.WoodblockWaves" parent="@style/AppTheme">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_woodblock_waves</item>
+    </style>
+    <style name="Splash.EightBit" parent="@style/AppTheme">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_eight_bit</item>
+    </style>
+    <style name="Splash.TropicalRiot" parent="@style/AppTheme">
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_tropical_riot</item>
+    </style>
+</resources>

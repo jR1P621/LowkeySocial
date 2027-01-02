@@ -65,7 +65,10 @@ class SettingsActivity : Activity() {
                 })
             }
         }
-        addDisplayOptions(card(page, "Display"))
+        card(page, "Display").let {
+            addDisplayOptions(it)
+            addIconOption(it)
+        }
         addDeveloperInfo(card(page, "About"))
         addAbout(page)
         val header = LinearLayout(this).apply {
@@ -128,8 +131,75 @@ class SettingsActivity : Activity() {
         card.addView(track)
     }
 
+    // The "Icon" row: shows the current choice and opens the picker.
+    private fun addIconOption(card: LinearLayout) {
+        val current = AppIcon.current(this)
+        card.addView(LinearLayout(this).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            minimumHeight = dp(64)
+            setPadding(0, dp(8), 0, 0)
+            val ripple = TypedValue()
+            theme.resolveAttribute(android.R.attr.selectableItemBackground, ripple, true)
+            setBackgroundResource(ripple.resourceId)
+            contentDescription = "Icon, ${current.title}"
+            addView(text("Icon", 17f).apply { typeface = semiBold },
+                LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+            addView(label(current.title).apply { setPadding(0, 0, dp(12), 0) })
+            addView(ImageView(context).apply { setImageResource(current.icon) },
+                LinearLayout.LayoutParams(dp(44), dp(44)))
+            setOnClickListener { showIconPicker() }
+        })
+    }
+
+    private fun showIconPicker() {
+        val current = AppIcon.current(this)
+        val grid = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12), dp(8), dp(12), dp(8))
+        }
+        val dialog = AlertDialog.Builder(this)
+            .setTitle("Icon")
+            .setView(ScrollView(this).apply { addView(grid) })
+            .setNegativeButton("Cancel", null)
+            .create()
+        AppIcon.values().toList().chunked(COLUMNS).forEach { icons ->
+            val line = LinearLayout(this)
+            icons.forEach { choice ->
+                line.addView(iconChoice(choice, choice == current) {
+                    dialog.dismiss()
+                    if (choice != current) {
+                        AppIcon.select(this, choice)
+                        AppIcon.applySplash(this)
+                        recreate()
+                    }
+                }, tileParams())
+            }
+            grid.addView(line)
+        }
+        dialog.show()
+    }
+
+    private fun iconChoice(choice: AppIcon, chosen: Boolean, action: () -> Unit) = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        gravity = Gravity.CENTER_HORIZONTAL
+        setPadding(dp(4), dp(8), dp(4), dp(4))
+        if (chosen) background = GradientDrawable().apply {
+            setStroke(dp(2), getColor(R.color.settings_accent))
+            cornerRadius = dp(12).toFloat()
+        }
+        isSelected = chosen
+        contentDescription = choice.title + if (chosen) ", selected" else ""
+        addView(ImageView(context).apply { setImageResource(choice.icon) },
+            LinearLayout.LayoutParams(dp(60), dp(60)))
+        addView(text(choice.title, 12f).apply {
+            gravity = Gravity.CENTER
+            typeface = semiBold
+        })
+        setOnClickListener { action() }
+    }
+
     private fun addAbout(page: LinearLayout) {
-        page.addView(ImageView(this).apply { setImageResource(R.mipmap.ic_launcher) },
+        page.addView(ImageView(this).apply { setImageResource(AppIcon.current(this@SettingsActivity).icon) },
             LinearLayout.LayoutParams(dp(72), dp(72)).apply {
                 gravity = Gravity.CENTER_HORIZONTAL
                 topMargin = dp(24)
@@ -170,7 +240,7 @@ class SettingsActivity : Activity() {
         try {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
         } catch (_: ActivityNotFoundException) {
-            Toast.makeText(this, "No browser found", Toast.LENGTH_SHORT).show()
+            showMessage("No browser found")
         }
     }
 
@@ -313,7 +383,7 @@ class SettingsActivity : Activity() {
                 shown.add(link)
                 update()
             } else {
-                Toast.makeText(this@SettingsActivity, "Remove a link first (limit $MAX_LINKS)", Toast.LENGTH_SHORT).show()
+                this@SettingsActivity.showMessage("Remove a link first (limit $MAX_LINKS)")
             }
         }
     }

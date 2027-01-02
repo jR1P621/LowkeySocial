@@ -81,18 +81,25 @@ class MainActivity : Activity() {
             '@media (prefers-color-scheme:dark){#logoSplashScreen{background:SPLASH_DARK!important;color:#e4e6eb}}';
           document.documentElement.appendChild(style);
         })();
-    """.replace("APP_ICON", JSONObject.quote(splashIconDataUrl))
+    """.replace("APP_ICON", JSONObject.quote(splashIconDataUrl()))
         .replace("SPLASH_DARK", if (displayMode == DisplayMode.AMOLED) "#000" else "#18191a")
 
-    private val splashIconDataUrl: String by lazy {
-        val icon = packageManager.getApplicationIcon(packageName)
+    // The chosen icon as an image the page can show. Redrawn only when the choice changes.
+    private var splashIcon: Pair<AppIcon, String>? = null
+
+    private fun splashIconDataUrl(): String {
+        val choice = AppIcon.current(this)
+        splashIcon?.let { if (it.first == choice) return it.second }
+        val icon = getDrawable(choice.icon)!!
         val bitmap = Bitmap.createBitmap(192, 192, Bitmap.Config.ARGB_8888)
         icon.setBounds(0, 0, bitmap.width, bitmap.height)
         icon.draw(Canvas(bitmap))
         val output = ByteArrayOutputStream()
         check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, output))
         bitmap.recycle()
-        "data:image/png;base64," + Base64.encodeToString(output.toByteArray(), Base64.NO_WRAP)
+        val url = "data:image/png;base64," + Base64.encodeToString(output.toByteArray(), Base64.NO_WRAP)
+        splashIcon = choice to url
+        return url
     }
 
     private fun pageScript() =
@@ -465,6 +472,7 @@ class MainActivity : Activity() {
         displayMode = DisplayPrefs.load(this)
         DisplayPrefs.applyTheme(this)
         super.onCreate(savedInstanceState)
+        AppIcon.applySplash(this)
         web = WebView(this)
         web.setBackgroundColor(DisplayPrefs.color(this, R.color.page_background))
         root = FrameLayout(this).apply {
@@ -577,7 +585,7 @@ class MainActivity : Activity() {
             onBackInvokedDispatcher.registerOnBackInvokedCallback(
                 OnBackInvokedDispatcher.PRIORITY_DEFAULT
             ) {
-                if (!handleBack()) finish()
+                handleBack()
             }
         }
 
@@ -627,27 +635,53 @@ class MainActivity : Activity() {
     // Android 12 and older. Newer versions use the callback registered in onCreate.
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
-        if (!handleBack()) finish()
+        handleBack()
     }
 
-    // Returns false when the app should close.
-    private fun handleBack(): Boolean {
+    // Facebook scrolls inside its own containers, so the page has to be asked. Scrolls any
+    // large scrolled area to the top and answers true if there was one.
+    private val scrollTopScript = """
+        (function () {
+          var moved = false;
+          var areas = [document.scrollingElement].concat(
+              Array.from(document.querySelectorAll('div')));
+          areas.forEach(function (el) {
+            if (el && el.scrollTop > 1 && el.clientHeight > window.innerHeight / 2 &&
+                el.getClientRects().length) {
+              el.scrollTo({top: 0, behavior: 'smooth'});
+              moved = true;
+            }
+          });
+          return moved;
+        })();
+    """
+
+    private fun handleBack() {
         when {
             fullView != null -> web.webChromeClient?.onHideCustomView()
-            // Every section, Home included, steps back through its own history first.
+            // Home was just refreshed and nothing has happened since.
+            area == HOME && justRefreshed -> finish()
+            else -> web.evaluateJavascript(scrollTopScript) { moved ->
+                if (moved != "true") goBackOrHome()
+            }
+        }
+    }
+
+    // Called once the page is already at the top.
+    private fun goBackOrHome() {
+        when {
             !floorPending && web.canGoBack() &&
                 web.copyBackForwardList().currentIndex > floor -> {
                 justRefreshed = false
                 web.goBack()
             }
             area != HOME -> open(HOME, HOME_URL)
-            justRefreshed -> return false
             else -> {
                 open(HOME, HOME_URL)
                 justRefreshed = true
+                showMessage("Tap back again to exit")
             }
         }
-        return true
     }
 
     // Loads a section from the menu bar.
