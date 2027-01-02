@@ -9,7 +9,7 @@
 [![Build](https://github.com/jR1P621/LowkeySocial/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/jR1P621/LowkeySocial/actions/workflows/build.yml)
 [![Latest release](https://img.shields.io/github/v/release/jR1P621/LowkeySocial)](https://github.com/jR1P621/LowkeySocial/releases/latest)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a-Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/lowkeycodes)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a-Coffee-FFDD00?logo=buymeacoffee&logoColor=white)](https://www.buymeacoffee.com/lowkeycodes)
 
 Lowkey Social is an unofficial Android app for a calmer Facebook experience. It shows Facebook in its own window, hides the distracting parts of the feed, and keeps the places you actually use one tap away.
 
@@ -17,34 +17,14 @@ Lowkey Social is not affiliated with or endorsed by Meta or Facebook. A Facebook
 
 ## Features
 
-**A quieter feed**
+**A quieter feed** - Hide the ads, suggestions, and other bloat so you can catch up with the people who matter.
 
-- Hide Stories, suggested posts, Reels, and ads, each with its own switch
-- People-you-may-know suggestions and friend request prompts are always hidden
+**Navigation your way** - Customize your nav menu so the features you use are where you need them.
 
-**Navigation your way**
-
-- Pick up to five links for the menu bar and drag them into order: Notifications, Marketplace, Groups, Events, Friends, Reels, or Pages
-- Press Back on the home feed to refresh it, and again to exit
-
-**Make it yours**
-
-- System, Light, Dark, and AMOLED black display modes
-- Twelve app icons, from quiet to loud
-
-**Everyday basics**
-
-- Links outside Facebook open in your default browser
-- Upload photos and videos, and watch videos fullscreen
-- Keep your place when you rotate your device or reopen the app
-
-## App icons
-
+**Make it yours** - System, Light, Dark, and AMOLED modes plus a customizable app icon to fit your style.
 <p align="center">
   <img src="resources/icons.png" width="720" alt="The twelve app icons">
 </p>
-
-Midnight (default), Paper, Hairline, Sage Fog, Just a Dot, Dusk Ember, Synthwave, Pop Art, Aurora, Woodblock Waves, 8-Bit, and Tropical Riot. Change yours under **Settings > Display > Icon**.
 
 ## Install
 
