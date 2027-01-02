@@ -75,10 +75,11 @@ class MainActivity : Activity() {
           var style = document.createElement('style');
           style.id = 'lowkey-splash';
           style.textContent =
-            '#logoSplashScreen{position:fixed!important;inset:0!important;background:#fff!important;color:#1c1e21;font-family:sans-serif;text-align:center}' +
+            '#logoSplashScreen,#splash-screen{position:fixed!important;inset:0!important;background:#fff!important;color:#1c1e21;font-family:sans-serif;text-align:center}' +
+            '#splash-screen{z-index:2147483647}#splash-screen>*{display:none!important}' +
             '#logoSplashScreen .FBLogo,#logoSplashScreen .splashScreenAttribution{visibility:hidden!important}' +
-            '#logoSplashScreen::before{content:"";position:absolute;top:50%;left:50%;width:96px;height:96px;transform:translate(-50%,-50%);background:url(' + JSON.stringify(APP_ICON) + ') center/contain no-repeat}' +
-            '@media (prefers-color-scheme:dark){#logoSplashScreen{background:SPLASH_DARK!important;color:#e4e6eb}}';
+            '#logoSplashScreen::before,#splash-screen::before{content:"";position:absolute;top:50%;left:50%;width:96px;height:96px;transform:translate(-50%,-50%);background:url(' + JSON.stringify(APP_ICON) + ') center/contain no-repeat}' +
+            '@media (prefers-color-scheme:dark){#logoSplashScreen,#splash-screen{background:SPLASH_DARK!important;color:#e4e6eb}}';
           document.documentElement.appendChild(style);
         })();
     """.replace("APP_ICON", JSONObject.quote(splashIconDataUrl()))
@@ -103,7 +104,7 @@ class MainActivity : Activity() {
     }
 
     private fun pageScript() =
-        "window.__hide = " + FeedPrefs.json(this) + ";" + hideNavScript + splashScript() +
+        "window.__hide = " + FeedPrefs.json(this) + ";" + hideNavScript + desktopScript + splashScript() +
             (if (displayMode == DisplayMode.AMOLED) amoledScript else "")
 
     // Newer WebViews can run scripts before the page draws. Re-registered when settings change.
@@ -486,13 +487,18 @@ class MainActivity : Activity() {
         }
         val bar = LinearLayout(this).apply {
             homeButton = iconButton(R.drawable.ic_home, "Home") { open(HOME, HOME_URL) }
-            addView(homeButton)
+            // Keep Home and Settings clear of the screen edges and dividers.
+            val space = dp(if (resources.configuration.smallestScreenWidthDp >= 600) 32 else 14)
+            fun spaced() = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { setMargins(space, 0, space, 0) }
+            addView(homeButton, spaced())
             addView(divider())
             addView(scroller, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
             addView(divider())
             addView(iconButton(R.drawable.ic_settings, "App settings") {
                 startActivity(Intent(this@MainActivity, SettingsActivity::class.java))
-            })
+            }, spaced())
         }
         column = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL

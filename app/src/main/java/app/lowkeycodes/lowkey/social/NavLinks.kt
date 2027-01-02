@@ -6,7 +6,9 @@ import android.widget.ImageButton
 
 data class NavLink(val id: String, val title: String, val url: String, val icon: Int, val filledIcon: Int)
 
-const val MAX_LINKS = 5
+// Tablets have room for every link; phones keep five so each stays easy to tap.
+fun maxLinks(c: Context) =
+    if (c.resources.configuration.smallestScreenWidthDp >= 600) ALL_LINKS.size else 5
 const val HOME_URL = "https://www.facebook.com/"
 
 val ALL_LINKS = listOf(
@@ -22,10 +24,10 @@ val ALL_LINKS = listOf(
 object NavPrefs {
     private fun prefs(c: Context) = c.getSharedPreferences("settings", Context.MODE_PRIVATE)
 
-    /** The links shown on the bar, in order, never more than MAX_LINKS. */
+    /** The links shown on the bar, in order, never more than maxLinks. */
     fun load(c: Context): List<NavLink> {
-        val saved = prefs(c).getString("links", null) ?: return ALL_LINKS.take(MAX_LINKS)
-        return saved.split(",").mapNotNull { id -> ALL_LINKS.find { it.id == id } }.take(MAX_LINKS)
+        val saved = prefs(c).getString("links", null) ?: return ALL_LINKS.take(5)
+        return saved.split(",").mapNotNull { id -> ALL_LINKS.find { it.id == id } }.take(maxLinks(c))
     }
 
     fun save(c: Context, links: List<NavLink>) {
