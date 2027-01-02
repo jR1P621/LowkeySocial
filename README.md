@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/icon.png" width="128" alt="Lowkey Social icon">
+  <img src="resources/icon.png" width="128" alt="Lowkey Social icon">
 </p>
 
 # Lowkey Social
@@ -41,7 +41,7 @@ Lowkey Social is not affiliated with or endorsed by Meta or Facebook. A Facebook
 ## App icons
 
 <p align="center">
-  <img src="docs/icons.png" width="720" alt="The twelve app icons">
+  <img src="resources/icons.png" width="720" alt="The twelve app icons">
 </p>
 
 Midnight (default), Paper, Hairline, Sage Fog, Just a Dot, Dusk Ember, Synthwave, Pop Art, Aurora, Woodblock Waves, 8-Bit, and Tropical Riot. Change yours under **Settings > Display > Icon**.
